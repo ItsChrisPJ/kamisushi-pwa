@@ -1,0 +1,48 @@
+/* Design Tokens — KamiSushi Mobile-First PWA */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  /* Surfaces */
+  --bg-pure: #09090d;
+  --bg-elevated: #14141b;
+  --bg-card: #191922;
+  --bg-soft: rgba(255, 255, 255, 0.05);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Brand & Semantic Accents */
+  --brand-primary: #e6192e;
+  --brand-primary-hover: #ff2e43;
+  --brand-primary-tint: rgba(230, 25, 46, 0.14);
+  --accent-gold: #fcc419;
+  --accent-gold-tint: rgba(252, 196, 25, 0.14);
+  --accent-green: #2ed573;
+  --accent-green-tint: rgba(46, 213, 115, 0.14);
+  --accent-whatsapp: #25d366;
+  --accent-whatsapp-hover: #1ebe5d;
+  --danger-text: #ff7b89;
+  --danger-bg: rgba(230, 25, 46, 0.15);
+
+  /* Typography */
+  --text-main: #f8f9fa;
+  --text-muted: rgba(248, 249, 250, 0.74);
+  --text-dim: rgba(248, 249, 250, 0.56);
+
+  /* Shadows */
+  --shadow-glass: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --shadow-overlay: 0 18px 48px rgba(0, 0, 0, 0.7);
+
+  /* Radii & Spacing Scale */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  --touch-min: 44px;
+
+  /* Fonts */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-main: 'Manrope', system-ui, sans-serif;
+}

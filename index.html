@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>KamiSushi | Pedidos Online — Rolls, Promos &amp; Delivery</title>
+    <meta
+      name="description"
+      content="Pide tus rolls, promociones, sushiburgers y gohan en KamiSushi. Selecciona tu sucursal más cercana y envía tu pedido ordenado por WhatsApp."
+    />
+    <meta
+      name="keywords"
+      content="KamiSushi, sushi, delivery, promociones, sushiburger, gohan, handroll, retiro en local"
+    />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.kamisushi.cl/" />
+    <meta property="og:title" content="KamiSushi | Pedidos Online — Rolls, Promos &amp; Delivery" />
+    <meta
+      property="og:description"
+      content="Pide tus rolls, promos y combos en KamiSushi. Selecciona tu sucursal más cercana con despacho o retiro en local."
+    />
+    <meta property="og:image" content="./assets/logo.webp" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KamiSushi | Pedidos Online" />
+    <meta
+      name="twitter:description"
+      content="Rolls artesanales, promociones y creador interactivo en KamiSushi."
+    />
+    <meta name="twitter:image" content="./assets/logo.webp" />
+
+    <!-- PWA & Icons -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#e6192e" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="preload" as="image" href="./assets/hero.webp" />
+
+    <!-- Schema.org Local Business -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "KamiSushi",
+        "url": "https://www.kamisushi.cl/",
+        "telephone": "+56934464720",
+        "email": "servicioalcliente@sushikamisushi.cl",
+        "servesCuisine": "Sushi",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Santiago",
+          "addressRegion": "Región Metropolitana",
+          "addressCountry": "CL"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#menu">Saltar al menú</a>
+
+    <!-- Floating Glass Navbar -->
+    <header class="navbar-floating glass-panel">
+      <a href="#hero" class="nav-brand">
+        <img src="./assets/logo.webp" alt="KamiSushi" class="nav-logo-img" width="44" height="44" />
+        <div class="brand-text">
+          <span class="brand-title">KAMISUSHI</span>
+          <span class="brand-branch-chip" id="nav-branch-name">Casa Matriz</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="primary-nav-links">
+        <li><a href="#hero" class="nav-link">Inicio</a></li>
+        <li><a href="#menu" class="nav-link">Carta</a></li>
+        <li><a href="#sucursales" class="nav-link">Sucursales</a></li>
+        <li><a href="#builder" class="nav-link">Arma tu Roll</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="cart-btn glass-btn open-cart-btn"
+          aria-label="Abrir carrito de pedido"
+        >
+          <span data-picto="cart"></span>
+          <span class="cart-badge cart-count">0</span>
+        </button>
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="primary-nav-links"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <aside
+        id="demo-preview-banner"
+        class="demo-preview-banner glass-panel"
+        role="note"
+        aria-label="Aviso de prototipo comercial"
+        hidden
+      >
+        <span data-picto="info" aria-hidden="true"></span>
+        <p id="demo-preview-text"></p>
+      </aside>
+
+      <!-- Hero & Active Branch Selector -->
+      <section class="hero-bento" id="hero">
+        <div class="bento-box glass-panel hero-main-card">
+          <div id="live-status-container"></div>
+          <span class="hero-tag">Carta Digital · Pedidos PWA</span>
+          <h1 class="hero-title">
+            KAMISUSHI
+            <span class="hero-subtitle-accent">FRESH ROLLS &amp; PROMOS</span>
+          </h1>
+          <p class="hero-desc">
+            Rolls recién preparados, sushiburgers crujientes y gohan bowls. Elige tu sucursal más
+            cercana y envía tu pedido ordenado por WhatsApp en segundos.
+          </p>
+
+          <!-- Selector de Sucursal con Geolocalización + Respaldo Manual -->
+          <div class="branch-bar" aria-label="Selector de sucursal">
+            <div class="branch-bar-controls">
+              <div class="branch-select-wrap">
+                <label for="branch-select" class="branch-select-label">
+                  <span data-picto="location"></span> Sucursal de atención
+                </label>
+                <select id="branch-select" class="form-select"></select>
+              </div>
+              <button
+                type="button"
+                id="detect-branch-btn"
+                class="btn glass-btn-secondary btn-detect-branch detect-branch-trigger"
+                data-focus-target="branch-select"
+              >
+                <span data-picto="compass"></span>
+                <span class="detect-branch-label">Detectar cercana</span>
+              </button>
+            </div>
+            <div id="active-branch-summary" class="branch-active-summary"></div>
+            <p
+              id="branch-geo-feedback"
+              class="branch-geo-feedback"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn glass-btn-primary hero-cta">
+              <span>Ver Carta</span>
+              <span data-picto="chopsticks"></span>
+            </a>
+            <button
+              type="button"
+              class="btn glass-btn-secondary open-builder-trigger"
+              id="open-builder-hero-btn"
+            >
+              <span data-picto="tools"></span>
+              <span>Arma tu Roll</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bento-box glass-panel hero-visual-card">
+          <img
+            src="./assets/hero.webp"
+            alt="Selección de sushi artesanal KamiSushi"
+            class="hero-visual-img"
+            fetchpriority="high"
+          />
+          <div class="floating-badge glass-panel">
+            <span class="badge-icon" data-picto="star"></span>
+            <div class="badge-text">
+              <strong>Promo 50 Piezas</strong>
+              <span>Favorita para compartir</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catálogo Interactivo -->
+      <section class="section" id="menu">
+        <div class="section-header" id="promos">
+          <span class="section-tag">Nuestra Carta Oficial</span>
+          <h2 class="section-title">
+            EXPLORA EL MENÚ <span class="text-brand">KAMISUSHI</span>
+          </h2>
+          <p class="section-desc">
+            Filtra por categoría o busca por ingrediente. Cada pieza se prepara al momento con
+            insumos frescos.
+          </p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="filter-tabs" id="filter-tabs" role="region" aria-label="Categorías del menú"></div>
+
+          <div class="search-bar-container">
+            <span class="search-icon" data-picto="search"></span>
+            <label for="menu-search" class="visually-hidden">Buscar en la carta</label>
+            <input
+              type="search"
+              id="menu-search"
+              class="search-input"
+              placeholder="Buscar promo, salmón, camarón, gohan, sin arroz..."
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="clear-search-btn"
+              class="search-clear-btn"
+              aria-label="Limpiar búsqueda"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid"></div>
+      </section>
+
+      <!-- Creador Interactivo -->
+      <section class="section" id="builder">
+        <div class="builder-banner glass-panel">
+          <div class="builder-info">
+            <span class="section-tag text-gold">Personaliza a tu gusto</span>
+            <h2 class="section-title-left">
+              ARMA TU <span class="text-brand">ROLL, SUSHIBURGER</span> O HANDROLL
+            </h2>
+            <p class="section-desc-left">
+              Combina tu envoltura (panko frito, palta, queso crema o salmón), elige tu proteína,
+              agregados y salsa artesanal.
+            </p>
+          </div>
+          <div class="builder-action">
+            <button
+              type="button"
+              class="btn glass-btn-primary btn-large open-builder-trigger"
+              id="open-builder-btn"
+            >
+              <span data-picto="tools"></span>
+              <span>Abrir Creador</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sucursales, Cobertura y Medios de Pago -->
+      <section class="section" id="sucursales">
+        <div class="section-header">
+          <span class="section-tag">Locales &amp; Cobertura</span>
+          <h2 class="section-title">
+            NUESTRAS <span class="text-brand">SUCURSALES</span>
+          </h2>
+          <p class="section-desc">
+            Detecta automáticamente el local más cercano o elige manualmente dónde retirar o
+            despachar tu pedido.
+          </p>
+        </div>
+
+        <div class="branches-filter-bar glass-panel">
+          <div class="branches-filter-control">
+            <label for="branches-group-filter" class="form-label">
+              <span data-picto="location"></span> Filtrar locales por ciudad o zona
+            </label>
+            <select id="branches-group-filter" class="form-select"></select>
+          </div>
+          <p id="branches-count-label" class="branches-count-label"></p>
+        </div>
+
+        <div class="branches-grid" id="branches-grid"></div>
+
+        <div class="payment-benefits glass-panel">
+          <div class="benefit-card">
+            <span data-picto="card"></span>
+            <div>
+              <strong>Medios de Pago</strong>
+              <p>Transferencia, Débito/Crédito al recibir, Efectivo y Tarjetas Alimento (JUNAEB / PLUXEE).</p>
+            </div>
+          </div>
+          <img
+            src="./assets/junaeb.webp"
+            alt="Medios de pago aceptados incluyendo JUNAEB y PLUXEE"
+            class="junaeb-img"
+            loading="lazy"
+          />
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav Mobile (Thumb Zone) -->
+    <nav class="bottom-nav glass-panel" aria-label="Navegación rápida móvil">
+      <a href="#menu" class="bottom-nav-item">
+        <span data-picto="chopsticks"></span>
+        <span class="nav-label">Carta</span>
+      </a>
+      <a href="#menu" class="bottom-nav-item" id="bottom-nav-promos">
+        <span data-picto="promos"></span>
+        <span class="nav-label">Promos</span>
+      </a>
+      <a href="#sucursales" class="bottom-nav-item">
+        <span data-picto="location"></span>
+        <span class="nav-label">Sucursales</span>
+      </a>
+      <button type="button" class="bottom-nav-item open-cart-btn">
+        <span class="bottom-cart-icon">
+          <span data-picto="cart"></span>
+          <span class="cart-badge cart-count">0</span>
+        </span>
+        <span class="nav-label">Pedido</span>
+      </button>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="./assets/logo.webp" alt="Logo KamiSushi" class="footer-logo-img" width="48" height="48" />
+            <h3>KAMISUSHI</h3>
+          </div>
+          <p>
+            Carta digital PWA multi-sucursal. Preparación fresca al momento, retiro en local y
+            despacho coordinado directamente por WhatsApp.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sucursal Activa</h4>
+          <ul id="footer-branch-info"></ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Horarios Sucursal Activa</h4>
+          <ul id="footer-branch-hours">
+            <li><strong>Lunes a Jueves:</strong> 12:00 a 22:10 hrs</li>
+            <li><strong>Viernes y Sábado:</strong> 12:00 a 22:40 hrs</li>
+            <li><strong>Domingo:</strong> 17:00 a 21:30 hrs</li>
+          </ul>
+          <h4 class="footer-subhead">Servicio al Cliente y Reclamos</h4>
+          <ul>
+            <li>
+              <a
+                href="https://api.whatsapp.com/send?phone=56934464720"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-gold"
+              >
+                <strong>WhatsApp Atención:</strong> +56 9 3446 4720
+              </a>
+            </li>
+            <li>
+              <a href="mailto:servicioalcliente@sushikamisushi.cl" class="link-gold">
+                servicioalcliente@sushikamisushi.cl
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.kamisushi.cl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-gold"
+              >
+                www.kamisushi.cl
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 KamiSushi. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Drawer del Carrito y Checkout -->
+    <dialog class="cart-overlay" id="cart-overlay" closedby="any" aria-labelledby="cart-drawer-title">
+      <div class="cart-drawer">
+        <div class="cart-header">
+          <h2 id="cart-drawer-title">
+            TU PEDIDO <span class="text-brand">KAMISUSHI</span>
+          </h2>
+          <button
+            type="button"
+            class="btn-close"
+            id="close-cart-btn"
+            aria-label="Cerrar carrito"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="cart-body">
+          <div id="cart-items-container" class="cart-items"></div>
+
+          <form id="cart-checkout-form" class="checkout-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="cart-branch-select">
+                <span data-picto="location"></span> Sucursal que prepara tu pedido
+              </label>
+              <select id="cart-branch-select" class="form-select"></select>
+              <p id="cart-branch-destination" class="cart-branch-destination"></p>
+              <button
+                type="button"
+                class="btn glass-btn-secondary btn-full detect-branch-trigger"
+                data-focus-target="cart-branch-select"
+              >
+                <span data-picto="compass"></span>
+                <span class="detect-branch-label">Detectar sucursal cercana</span>
+              </button>
+              <p
+                id="cart-geo-feedback"
+                class="branch-geo-feedback"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+            </div>
+
+            <fieldset class="form-group delivery-fieldset">
+              <legend class="form-label">
+                <span data-picto="delivery"></span> Modalidad de Entrega
+              </legend>
+              <div class="delivery-options">
+                <label class="delivery-radio-label active">
+                  <input type="radio" name="delivery-method" value="delivery" checked />
+                  <span>Despacho</span>
+                </label>
+                <label class="delivery-radio-label">
+                  <input type="radio" name="delivery-method" value="pickup" />
+                  <span>Retiro en Local</span>
+                </label>
+              </div>
+              <p class="pickup-branch-note" id="pickup-branch-address"></p>
+            </fieldset>
+
+            <div class="form-group autocomplete-group" id="address-input-container">
+              <label class="form-label" for="delivery-address">
+                <span data-picto="location"></span> Dirección de Entrega
+              </label>
+              <span id="delivery-address-hint" class="field-hint">
+                Escribe calle, número y comuna; luego selecciona una sugerencia para cotizar.
+              </span>
+              <input
+                type="text"
+                id="delivery-address"
+                class="form-input"
+                placeholder="Ej: Av. Providencia 1234, Santiago"
+                autocomplete="street-address"
+                required
+                minlength="5"
+                aria-describedby="delivery-address-hint"
+                data-error="delivery-address-error"
+              />
+              <p id="delivery-address-error" class="field-error"></p>
+              <ul id="address-suggestions" class="address-suggestions" hidden></ul>
+              <div id="delivery-cost-indicator" class="delivery-cost-indicator" hidden></div>
+            </div>
+
+            <div class="form-group" id="address-notes-group">
+              <label class="form-label" for="customer-address-notes">
+                <span data-picto="house"></span> Depto / Casa / Referencia (opcional)
+              </label>
+              <input
+                type="text"
+                id="customer-address-notes"
+                class="form-input"
+                placeholder="Ej: Depto 402, portón negro, tocar timbre"
+                autocomplete="address-line2"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="payment-method">
+                <span data-picto="card"></span> Medio de Pago
+              </label>
+              <select id="payment-method" class="form-select">
+                <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+                <option value="Débito / Crédito">Débito / Crédito (al recibir)</option>
+                <option value="Efectivo al Recibir">Efectivo al Recibir</option>
+                <option value="JUNAEB / PLUXEE">JUNAEB / PLUXEE</option>
+              </select>
+            </div>
+
+            <div id="transfer-info-box" class="transfer-box">
+              <div class="transfer-header">
+                <span class="transfer-title">
+                  <span data-picto="bank"></span> Datos para Transferencia
+                </span>
+                <button type="button" id="copy-transfer-btn" class="btn-inline-copy">
+                  <span data-picto="copy"></span> Copiar
+                </button>
+              </div>
+              <div id="transfer-details-list"></div>
+              <p class="transfer-note">
+                Envía el comprobante en la conversación de WhatsApp al confirmar tu pedido.
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="customer-name">
+                <span data-picto="info"></span> A nombre de (Quién recibe o retira)
+              </label>
+              <span id="customer-name-hint" class="field-hint">Mínimo 2 caracteres.</span>
+              <input
+                type="text"
+                id="customer-name"
+                class="form-input"
+                placeholder="Ej: Camila Soto"
+                autocomplete="name"
+                required
+                minlength="2"
+                aria-describedby="customer-name-hint"
+                data-error="customer-name-error"
+              />
+              <p id="customer-name-error" class="field-error"></p>
+            </div>
+          </form>
+        </div>
+
+        <div class="cart-footer">
+          <div class="price-summary">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="cart-subtotal">$0</span>
+            </div>
+            <div class="summary-row">
+              <span>Despacho</span>
+              <span id="cart-delivery">Por calcular</span>
+            </div>
+            <div class="summary-row total">
+              <span>TOTAL</span>
+              <span id="cart-total">$0</span>
+            </div>
+          </div>
+
+          <p id="cart-placeholder-warning" class="cart-placeholder-warning" role="status" hidden></p>
+
+          <div class="cart-footer-actions">
+            <button type="button" class="btn-whatsapp" id="btn-send-whatsapp">
+              <span data-picto="whatsapp"></span>
+              <span>Enviar Pedido por WhatsApp</span>
+            </button>
+            <button type="button" class="btn glass-btn-secondary btn-full" id="btn-copy-order">
+              <span data-picto="copy"></span>
+              <span>Copiar resumen del pedido</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Modal Detalle Producto -->
+    <dialog
+      class="modal-overlay"
+      id="product-modal-overlay"
+      closedby="any"
+      aria-labelledby="product-modal-title"
+    >
+      <div class="modal-content product-modal-content">
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="close-product-modal-btn"
+          aria-label="Cerrar detalle de producto"
+        >
+          &times;
+        </button>
+        <img id="product-modal-img" src="./assets/hero.webp" alt="" class="product-modal-img" />
+        <div class="product-modal-body">
+          <span id="product-modal-badge" class="card-badge inline-badge" hidden></span>
+          <h3 id="product-modal-title" class="product-modal-title">Producto</h3>
+          <p id="product-modal-desc" class="product-modal-desc"></p>
+          <button type="button" class="btn glass-btn-primary btn-full" id="product-modal-add-btn">
+            <span>Agregar al Pedido</span>
+            <strong id="product-modal-price">$0</strong>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Modal Wizard: Arma tu Antojo -->
+    <dialog
+      class="modal-overlay"
+      id="builder-modal-overlay"
+      closedby="any"
+      aria-labelledby="wizard-main-title"
+    >
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-header-top">
+            <h2 id="wizard-main-title">
+              <span data-picto="tools"></span>
+              <span>ARMA TU <span class="text-gold">ANTOJO KAMISUSHI</span></span>
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              id="close-builder-modal-btn"
+              aria-label="Cerrar creador de roll"
+            >
+              &times;
+            </button>
+          </div>
+          <div
+            class="wizard-progress-bar"
+            id="wizard-progress-bar"
+            role="progressbar"
+            aria-valuemin="1"
+            aria-valuemax="5"
+            aria-valuenow="1"
+            aria-label="Progreso del creador de pedido"
+          >
+            <div class="wizard-progress-fill" id="wizard-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="wizard-step active-step" data-step="1">
+            <div class="wizard-title">
+              <span>Paso 1: Elige el formato</span>
+              <span class="wizard-hint">Base del producto</span>
+            </div>
+            <div class="options-grid" id="builder-type-grid"></div>
+          </div>
+
+          <div class="wizard-step" data-step="2" hidden>
+            <div class="wizard-title">
+              <span>Paso 2: Elige envoltura</span>
+              <span class="wizard-hint">Solo para Rolls</span>
+            </div>
+            <div class="options-grid" id="builder-wrap-grid"></div>
+          </div>
+
+          <div class="wizard-step" data-step="3" hidden>
+            <div class="wizard-title">
+              <span>Paso 3: Elige proteína principal</span>
+              <span class="wizard-hint">1 opción</span>
+            </div>
+            <div class="options-grid" id="builder-protein-grid"></div>
+          </div>
+
+          <div class="wizard-step" data-step="4" hidden>
+            <div class="wizard-title">
+              <span>Paso 4: Elige agregados</span>
+              <span class="wizard-hint" id="builder-extras-hint">Mínimo 1 agregado</span>
+            </div>
+            <div class="options-grid" id="builder-extras-grid"></div>
+          </div>
+
+          <div class="wizard-step" data-step="5" hidden>
+            <div class="wizard-title">
+              <span>Paso 5: Elige tu salsa</span>
+              <span class="wizard-hint">Soya y salsa verde incluidas</span>
+            </div>
+            <div class="options-grid" id="builder-sauce-grid"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="wizard-price-container">
+            <span class="wizard-price-label">Subtotal</span>
+            <span class="modal-price-calc" id="builder-total-price">$4.800</span>
+          </div>
+          <div class="wizard-nav-buttons">
+            <button type="button" id="btn-wizard-prev" class="btn glass-btn-secondary" hidden>
+              Atrás
+            </button>
+            <button type="button" id="btn-wizard-next" class="btn glass-btn-primary">
+              Siguiente &rarr;
+            </button>
+            <button type="button" id="btn-add-custom-roll" class="btn glass-btn-primary" hidden>
+              <span data-picto="plus"></span>
+              <span>Agregar al Pedido</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- PWA Install Banner -->
+    <div id="pwa-install-banner" class="pwa-banner glass-panel" hidden>
+      <div class="pwa-banner-content">
+        <img src="./assets/logo.webp" alt="" class="pwa-icon" width="40" height="40" />
+        <div class="pwa-text">
+          <strong>Instala KamiSushi</strong>
+          <span>Acceso rápido desde tu pantalla de inicio.</span>
+        </div>
+      </div>
+      <div class="pwa-actions">
+        <button type="button" id="pwa-install-btn" class="btn glass-btn-primary btn-sm">
+          Instalar
+        </button>
+        <button
+          type="button"
+          id="pwa-dismiss-btn"
+          class="btn-close-sm"
+          aria-label="Cerrar sugerencia de instalación"
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

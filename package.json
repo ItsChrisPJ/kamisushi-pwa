@@ -1,0 +1,26 @@
+{
+  "name": "kamisushi-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PWA de pedidos online multi-sucursal para KamiSushi con detección de sucursal más cercana, cálculo de despacho y envío ordenado por WhatsApp.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "verify": "pnpm check && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.2.0"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}
