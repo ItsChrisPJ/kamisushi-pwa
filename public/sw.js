@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kamisushi-static-v3';
+const CACHE_NAME = 'kamisushi-static-v4';
 
 const PRECACHE_ASSETS = [
   './',
