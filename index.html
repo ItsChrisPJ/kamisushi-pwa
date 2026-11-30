@@ -34,7 +34,7 @@
 
     <!-- PWA & Icons -->
     <link rel="manifest" href="./manifest.webmanifest" />
-    <meta name="theme-color" content="#e6192e" />
+    <meta name="theme-color" content="#000000" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
     <link rel="icon" type="image/svg+xml" href="./assets/logo-kamisushi.svg?v=2" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2" />
@@ -108,96 +108,101 @@
       </div>
     </header>
 
-    <main class="page-container">
-      <aside
-        id="demo-preview-banner"
-        class="demo-preview-banner glass-panel"
-        role="note"
-        aria-label="Aviso de prototipo comercial"
-        hidden
-      >
-        <span data-picto="info" aria-hidden="true"></span>
-        <p id="demo-preview-text"></p>
-      </aside>
+    <main>
+      <div class="ks-hero-shell">
+        <div class="ks-hero-inner">
+          <aside
+            id="demo-preview-banner"
+            class="demo-preview-banner glass-panel"
+            role="note"
+            aria-label="Aviso de prototipo comercial"
+            hidden
+          >
+            <span data-picto="info" aria-hidden="true"></span>
+            <p id="demo-preview-text"></p>
+          </aside>
 
-      <!-- Hero & Active Branch Selector -->
-      <section class="hero-bento" id="hero">
-        <div class="bento-box glass-panel hero-main-card">
-          <div id="live-status-container"></div>
-          <span class="hero-tag">Carta Digital · Pedidos PWA</span>
-          <h1 class="hero-title">
-            KAMISUSHI
-            <span class="hero-subtitle-accent">FRESH ROLLS &amp; PROMOS</span>
-          </h1>
-          <p class="hero-desc">
-            Rolls recién preparados, sushiburgers crujientes y gohan bowls. Elige tu sucursal más
-            cercana y envía tu pedido ordenado por WhatsApp en segundos.
-          </p>
+          <!-- Hero & Active Branch Selector -->
+          <section class="hero-bento" id="hero">
+            <div class="bento-box glass-panel hero-main-card">
+              <div id="live-status-container"></div>
+              <span class="hero-tag">Carta Digital · Pedidos PWA</span>
+              <h1 class="hero-title">
+                KAMISUSHI
+                <span class="hero-subtitle-accent">SI NO ES KAMI, NO ES SUSHI</span>
+              </h1>
+              <p class="hero-desc">
+                Rolls recién preparados, sushiburgers crujientes y gohan bowls. Elige tu sucursal más
+                cercana y envía tu pedido ordenado por WhatsApp en segundos.
+              </p>
 
-          <!-- Selector de Sucursal con Geolocalización + Respaldo Manual -->
-          <div class="branch-bar" aria-label="Selector de sucursal">
-            <div class="branch-bar-controls">
-              <div class="branch-select-wrap">
-                <label for="branch-select" class="branch-select-label">
-                  <span data-picto="location"></span> Sucursal de atención
-                </label>
-                <select id="branch-select" class="form-select"></select>
+              <!-- Selector de Sucursal con Geolocalización + Respaldo Manual -->
+              <div class="branch-bar" aria-label="Selector de sucursal">
+                <div class="branch-bar-controls">
+                  <div class="branch-select-wrap">
+                    <label for="branch-select" class="branch-select-label">
+                      <span data-picto="location"></span> Sucursal de atención
+                    </label>
+                    <select id="branch-select" class="form-select"></select>
+                  </div>
+                  <button
+                    type="button"
+                    id="detect-branch-btn"
+                    class="btn glass-btn-secondary btn-detect-branch detect-branch-trigger"
+                    data-focus-target="branch-select"
+                  >
+                    <span data-picto="compass"></span>
+                    <span class="detect-branch-label">Detectar cercana</span>
+                  </button>
+                </div>
+                <div id="active-branch-summary" class="branch-active-summary"></div>
+                <p
+                  id="branch-geo-feedback"
+                  class="branch-geo-feedback"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></p>
               </div>
-              <button
-                type="button"
-                id="detect-branch-btn"
-                class="btn glass-btn-secondary btn-detect-branch detect-branch-trigger"
-                data-focus-target="branch-select"
-              >
-                <span data-picto="compass"></span>
-                <span class="detect-branch-label">Detectar cercana</span>
-              </button>
+
+              <div class="hero-actions">
+                <a href="#menu" class="btn glass-btn-primary hero-cta">
+                  <span>Ver Carta</span>
+                  <span data-picto="chopsticks"></span>
+                </a>
+                <button
+                  type="button"
+                  class="btn glass-btn-secondary open-builder-trigger"
+                  id="open-builder-hero-btn"
+                >
+                  <span data-picto="tools"></span>
+                  <span>Arma tu Roll</span>
+                </button>
+              </div>
             </div>
-            <div id="active-branch-summary" class="branch-active-summary"></div>
-            <p
-              id="branch-geo-feedback"
-              class="branch-geo-feedback"
-              role="status"
-              aria-live="polite"
-              hidden
-            ></p>
-          </div>
 
-          <div class="hero-actions">
-            <a href="#menu" class="btn glass-btn-primary hero-cta">
-              <span>Ver Carta</span>
-              <span data-picto="chopsticks"></span>
-            </a>
-            <button
-              type="button"
-              class="btn glass-btn-secondary open-builder-trigger"
-              id="open-builder-hero-btn"
-            >
-              <span data-picto="tools"></span>
-              <span>Arma tu Roll</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="bento-box glass-panel hero-visual-card">
-          <img
-            src="./assets/hero.webp"
-            alt="Selección de sushi artesanal KamiSushi"
-            class="hero-visual-img"
-            fetchpriority="high"
-          />
-          <div class="floating-badge glass-panel">
-            <span class="badge-icon" data-picto="star"></span>
-            <div class="badge-text">
-              <strong>Promo 50 Piezas</strong>
-              <span>Favorita para compartir</span>
+            <div class="bento-box glass-panel hero-visual-card">
+              <img
+                src="./assets/hero.webp"
+                alt="Selección de sushi artesanal KamiSushi"
+                class="hero-visual-img"
+                fetchpriority="high"
+              />
+              <div class="floating-badge glass-panel">
+                <span class="badge-icon" data-picto="star"></span>
+                <div class="badge-text">
+                  <strong>Promo 50 Piezas</strong>
+                  <span>Favorita para compartir</span>
+                </div>
+              </div>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
+      </div>
 
-      <!-- Catálogo Interactivo -->
-      <section class="section" id="menu">
+      <div class="page-container">
+        <!-- Catálogo Interactivo -->
+        <section class="section" id="menu">
         <div class="section-header" id="promos">
           <span class="section-tag">Nuestra Carta Oficial</span>
           <h2 class="section-title">
@@ -304,6 +309,7 @@
           />
         </div>
       </section>
+      </div>
     </main>
 
     <!-- Bottom Nav Mobile (Thumb Zone) -->

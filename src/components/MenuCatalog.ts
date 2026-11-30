@@ -142,6 +142,8 @@ export function mountMenuCatalog(
         const found = MENU_ITEMS.find((i) => i.id === id);
         if (!found) return;
         cartStore.addItem(found);
+        btn.classList.add('is-added');
+        setTimeout(() => btn.classList.remove('is-added'), 650);
         if (navigator.vibrate) navigator.vibrate(25);
         showToast(`Agregado: ${found.title}`, 'success');
       });

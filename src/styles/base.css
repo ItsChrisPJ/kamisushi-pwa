@@ -1,4 +1,4 @@
-/* Base, Reset, Accessibility & Dialog Containment */
+/* Base, Reset, Accessibility & Dialog Containment — Kami Sushi */
 
 *,
 *::before,
@@ -10,16 +10,17 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
   overflow-x: clip;
 }
 
 body {
-  background-color: var(--bg-pure);
-  color: var(--text-main);
-  font-family: var(--font-main);
+  min-width: 320px;
+  background-color: var(--ks-bg-page);
+  color: var(--ks-gray-900);
+  font-family: var(--ks-font-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: var(--ks-leading-normal);
   overflow-x: clip;
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
@@ -43,9 +44,10 @@ h2,
 h3,
 h4,
 .font-heading {
-  font-family: var(--font-heading);
-  letter-spacing: 0.02em;
-  line-height: 1.15;
+  font-family: var(--ks-font-sans);
+  font-weight: var(--ks-weight-black);
+  letter-spacing: var(--ks-tracking-tight);
+  line-height: var(--ks-leading-tight);
 }
 
 [hidden] {
@@ -69,11 +71,11 @@ h4,
   top: -100px;
   left: 16px;
   z-index: 4000;
-  background: var(--brand-primary);
-  color: #ffffff;
+  background: var(--ks-red-600);
+  color: var(--ks-white);
   padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  font-weight: 700;
+  border-radius: var(--ks-radius-md);
+  font-weight: var(--ks-weight-bold);
   text-decoration: none;
 }
 
@@ -82,11 +84,11 @@ h4,
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-gold);
+  outline: 2px solid var(--ks-red-500);
   outline-offset: 2px;
 }
 
-/* Native <dialog> Scroll Containment (modern-web-guidance: prevent-page-scroll-under-modal-dialog) */
+/* Native <dialog> Scroll Containment */
 dialog {
   border: none;
   padding: 0;
@@ -102,7 +104,7 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.72);
+  background: var(--ks-bg-overlay);
   backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -110,33 +112,34 @@ dialog::backdrop {
 
 /* Utilities */
 .glass-panel {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-glass);
+  background: var(--ks-bg-card);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  box-shadow: var(--ks-shadow-card);
 }
 
 .text-brand {
-  color: var(--brand-primary-hover);
+  color: var(--ks-red-600);
 }
 
 .text-gold {
-  color: var(--accent-gold);
+  color: #ca8a04;
 }
 
 .link-gold {
-  color: var(--accent-gold);
+  color: var(--ks-red-400);
   text-decoration: none;
 }
 
 .link-gold:hover {
+  color: var(--ks-white);
   text-decoration: underline;
 }
 
-/* Accessible Post-Interaction Validation (validate-input-after-interaction) */
+/* Accessible Post-Interaction Validation */
 .field-hint {
   display: block;
   font-size: 0.8125rem;
-  color: var(--text-dim);
+  color: var(--ks-gray-500);
   margin-bottom: 6px;
 }
 
@@ -144,13 +147,13 @@ dialog::backdrop {
   display: none;
   margin-top: 6px;
   font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--danger-text);
+  font-weight: var(--ks-weight-semibold);
+  color: var(--ks-red-700);
 }
 
 :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
-  border-color: var(--brand-primary-hover);
-  background: var(--danger-bg);
+  border-color: var(--ks-red-600);
+  background: var(--ks-red-50);
 }
 
 :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .field-error {
@@ -158,7 +161,7 @@ dialog::backdrop {
 }
 
 :is(input, select, textarea):is(:user-valid, .user-valid-fallback) {
-  border-color: rgba(46, 213, 115, 0.55);
+  border-color: rgba(22, 163, 74, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {
