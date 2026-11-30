@@ -78,16 +78,14 @@
 }
 
 .ks-hero-shell .glass-btn,
-.ks-hero-shell .glass-btn-secondary,
-.builder-banner .glass-btn-secondary {
+.ks-hero-shell .glass-btn-secondary {
   background: var(--ks-on-dark-07);
   border-color: rgba(255, 255, 255, 0.2);
   color: var(--ks-white);
 }
 
 .ks-hero-shell .glass-btn:hover:not(:disabled),
-.ks-hero-shell .glass-btn-secondary:hover:not(:disabled),
-.builder-banner .glass-btn-secondary:hover:not(:disabled) {
+.ks-hero-shell .glass-btn-secondary:hover:not(:disabled) {
   border-color: var(--ks-red-500);
   background: rgba(224, 36, 36, 0.16);
   color: var(--ks-white);
@@ -792,44 +790,6 @@
   color: var(--ks-gray-900);
 }
 
-/* Builder Banner (bloque negro de alto contraste) */
-.builder-banner {
-  background: var(--ks-black);
-  color: var(--ks-white);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--ks-radius-xl);
-  padding: clamp(24px, 4vw, 40px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.builder-banner .section-tag {
-  background: var(--ks-gold-gradient);
-  color: var(--ks-gold-ink);
-  border: 0;
-}
-
-.builder-banner .text-brand {
-  color: var(--ks-red-500);
-}
-
-.section-title-left {
-  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
-  font-weight: var(--ks-weight-black);
-  letter-spacing: var(--ks-tracking-tight);
-  text-transform: uppercase;
-  color: var(--ks-white);
-  margin-bottom: 10px;
-}
-
-.section-desc-left {
-  color: var(--ks-on-dark-80);
-  max-width: 58ch;
-}
-
 /* Forms */
 .form-group {
   margin-bottom: 16px;
@@ -1408,138 +1368,6 @@
   color: var(--ks-gray-500);
   font-size: 0.92rem;
   margin-bottom: 18px;
-}
-
-.modal-header {
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--ks-gray-100);
-}
-
-.modal-header-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.modal-header-top h2 {
-  font-size: 1.12rem;
-  font-weight: var(--ks-weight-black);
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.wizard-progress-bar {
-  width: 100%;
-  height: 5px;
-  background: var(--ks-gray-100);
-  border-radius: var(--ks-radius-full);
-  overflow: hidden;
-  margin-top: 12px;
-}
-
-.wizard-progress-fill {
-  height: 100%;
-  width: 20%;
-  background: var(--ks-red-600);
-  transition: width 0.25s ease;
-}
-
-.modal-body {
-  padding: 20px;
-  overflow-y: auto;
-  flex: 1;
-}
-
-.wizard-title {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 14px;
-  font-weight: var(--ks-weight-black);
-  color: var(--ks-gray-900);
-}
-
-.wizard-hint {
-  font-size: 0.8rem;
-  color: var(--ks-red-600);
-}
-
-.options-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 10px;
-}
-
-.option-btn {
-  min-height: 54px;
-  padding: 12px;
-  background: var(--ks-white);
-  border: 1.5px solid var(--ks-gray-200);
-  border-radius: var(--ks-radius-lg);
-  color: var(--ks-gray-900);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  font-size: 0.86rem;
-  font-weight: var(--ks-weight-bold);
-  cursor: pointer;
-  transition: border-color var(--ks-dur) var(--ks-ease), background-color var(--ks-dur) var(--ks-ease);
-}
-
-.option-btn:hover {
-  border-color: var(--ks-gray-300);
-  background: var(--ks-gray-50);
-}
-
-.option-btn.selected {
-  border-color: var(--ks-red-600);
-  background: var(--ks-red-50);
-}
-
-.option-price {
-  font-size: 0.78rem;
-  font-weight: var(--ks-weight-extrabold);
-  color: var(--ks-red-600);
-}
-
-.modal-footer {
-  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--ks-gray-100);
-  background: var(--ks-white);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.wizard-price-container {
-  display: flex;
-  flex-direction: column;
-}
-
-.wizard-price-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  font-weight: var(--ks-weight-bold);
-  color: var(--ks-gray-500);
-}
-
-.modal-price-calc {
-  font-family: var(--ks-font-sans);
-  font-size: 1.45rem;
-  font-weight: var(--ks-weight-black);
-  color: var(--ks-red-600);
-}
-
-.wizard-nav-buttons {
-  display: flex;
-  gap: 8px;
 }
 
 /* Toast (alto contraste sobre fondo claro y móvil superior) */

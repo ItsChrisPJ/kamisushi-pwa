@@ -9,7 +9,6 @@ import { hydratePictograms } from './components/icons.ts';
 import { mountMenuCatalog } from './components/MenuCatalog.ts';
 import { mountProductModal } from './components/ProductModal.ts';
 import { mountPwaSupport } from './components/PwaInstallBanner.ts';
-import { mountRollBuilderModal } from './components/RollBuilderModal.ts';
 import { BRAND_CONFIG } from './config/brand.ts';
 import { AppStore } from './state/app-store.ts';
 import { CartStore } from './state/cart-store.ts';
@@ -68,7 +67,6 @@ function bootstrap(): void {
 
   const openProductModal = mountProductModal(cartStore);
   mountMenuCatalog(appStore, cartStore, openProductModal);
-  mountRollBuilderModal(cartStore);
   mountCartDrawer(appStore, cartStore);
   mountPwaSupport();
 }

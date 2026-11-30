@@ -102,42 +102,6 @@ export interface MenuItem {
   readonly img: string;
 }
 
-export type BuilderProductType = 'roll' | 'sushiburger' | 'gohan' | 'handroll';
-
-export interface BuilderProductOption {
-  readonly type: BuilderProductType;
-  readonly name: string;
-  readonly label: string;
-  readonly basePrice: number;
-  readonly maxExtras: number;
-}
-
-export interface BuilderSelectableOption {
-  readonly value: string;
-  readonly label: string;
-  readonly extraCost?: number;
-}
-
-export interface BuilderConfig {
-  readonly productTypes: readonly BuilderProductOption[];
-  readonly wraps: readonly BuilderSelectableOption[];
-  readonly proteins: readonly BuilderSelectableOption[];
-  readonly extras: readonly BuilderSelectableOption[];
-  readonly sauces: readonly BuilderSelectableOption[];
-}
-
-export interface RollBuilderState {
-  type: BuilderProductType;
-  typeName: string;
-  basePrice: number;
-  wrap: string;
-  wrapExtraCost: number;
-  protein: string;
-  proteinExtraCost: number;
-  extras: string[];
-  sauce: string;
-}
-
 export interface CartItem {
   readonly id: string;
   readonly title: string;

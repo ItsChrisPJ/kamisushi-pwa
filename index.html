@@ -28,7 +28,7 @@
     <meta name="twitter:title" content="KamiSushi | Pedidos Online" />
     <meta
       name="twitter:description"
-      content="Rolls artesanales, promociones y creador interactivo en KamiSushi."
+      content="Rolls artesanales, promociones, sushiburgers y gohan en KamiSushi."
     />
     <meta name="twitter:image" content="./icon-512.png?v=2" />
 
@@ -83,7 +83,6 @@
         <li><a href="#hero" class="nav-link">Inicio</a></li>
         <li><a href="#menu" class="nav-link">Carta</a></li>
         <li><a href="#sucursales" class="nav-link">Sucursales</a></li>
-        <li><a href="#builder" class="nav-link">Arma tu Roll</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -170,14 +169,10 @@
                   <span>Ver Carta</span>
                   <span data-picto="chopsticks"></span>
                 </a>
-                <button
-                  type="button"
-                  class="btn glass-btn-secondary open-builder-trigger"
-                  id="open-builder-hero-btn"
-                >
-                  <span data-picto="tools"></span>
-                  <span>Arma tu Roll</span>
-                </button>
+                <a href="#sucursales" class="btn glass-btn-secondary">
+                  <span data-picto="location"></span>
+                  <span>Ver Sucursales</span>
+                </a>
               </div>
             </div>
 
@@ -240,32 +235,6 @@
         </div>
 
         <div class="menu-grid" id="menu-grid"></div>
-      </section>
-
-      <!-- Creador Interactivo -->
-      <section class="section" id="builder">
-        <div class="builder-banner glass-panel">
-          <div class="builder-info">
-            <span class="section-tag text-gold">Personaliza a tu gusto</span>
-            <h2 class="section-title-left">
-              ARMA TU <span class="text-brand">ROLL, SUSHIBURGER</span> O HANDROLL
-            </h2>
-            <p class="section-desc-left">
-              Combina tu envoltura (panko frito, palta, queso crema o salmón), elige tu proteína,
-              agregados y salsa artesanal.
-            </p>
-          </div>
-          <div class="builder-action">
-            <button
-              type="button"
-              class="btn glass-btn-primary btn-large open-builder-trigger"
-              id="open-builder-btn"
-            >
-              <span data-picto="tools"></span>
-              <span>Abrir Creador</span>
-            </button>
-          </div>
-        </div>
       </section>
 
       <!-- Sucursales, Cobertura y Medios de Pago -->
@@ -605,105 +574,6 @@
             <span>Agregar al Pedido</span>
             <strong id="product-modal-price">$0</strong>
           </button>
-        </div>
-      </div>
-    </dialog>
-
-    <!-- Modal Wizard: Arma tu Antojo -->
-    <dialog
-      class="modal-overlay"
-      id="builder-modal-overlay"
-      closedby="any"
-      aria-labelledby="wizard-main-title"
-    >
-      <div class="modal-content">
-        <div class="modal-header">
-          <div class="modal-header-top">
-            <h2 id="wizard-main-title">
-              <span data-picto="tools"></span>
-              <span>ARMA TU <span class="text-gold">ANTOJO KAMISUSHI</span></span>
-            </h2>
-            <button
-              type="button"
-              class="btn-close"
-              id="close-builder-modal-btn"
-              aria-label="Cerrar creador de roll"
-            >
-              &times;
-            </button>
-          </div>
-          <div
-            class="wizard-progress-bar"
-            id="wizard-progress-bar"
-            role="progressbar"
-            aria-valuemin="1"
-            aria-valuemax="5"
-            aria-valuenow="1"
-            aria-label="Progreso del creador de pedido"
-          >
-            <div class="wizard-progress-fill" id="wizard-progress-fill"></div>
-          </div>
-        </div>
-
-        <div class="modal-body">
-          <div class="wizard-step active-step" data-step="1">
-            <div class="wizard-title">
-              <span>Paso 1: Elige el formato</span>
-              <span class="wizard-hint">Base del producto</span>
-            </div>
-            <div class="options-grid" id="builder-type-grid"></div>
-          </div>
-
-          <div class="wizard-step" data-step="2" hidden>
-            <div class="wizard-title">
-              <span>Paso 2: Elige envoltura</span>
-              <span class="wizard-hint">Solo para Rolls</span>
-            </div>
-            <div class="options-grid" id="builder-wrap-grid"></div>
-          </div>
-
-          <div class="wizard-step" data-step="3" hidden>
-            <div class="wizard-title">
-              <span>Paso 3: Elige proteína principal</span>
-              <span class="wizard-hint">1 opción</span>
-            </div>
-            <div class="options-grid" id="builder-protein-grid"></div>
-          </div>
-
-          <div class="wizard-step" data-step="4" hidden>
-            <div class="wizard-title">
-              <span>Paso 4: Elige agregados</span>
-              <span class="wizard-hint" id="builder-extras-hint">Mínimo 1 agregado</span>
-            </div>
-            <div class="options-grid" id="builder-extras-grid"></div>
-          </div>
-
-          <div class="wizard-step" data-step="5" hidden>
-            <div class="wizard-title">
-              <span>Paso 5: Elige tu salsa</span>
-              <span class="wizard-hint">Soya y salsa verde incluidas</span>
-            </div>
-            <div class="options-grid" id="builder-sauce-grid"></div>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <div class="wizard-price-container">
-            <span class="wizard-price-label">Subtotal</span>
-            <span class="modal-price-calc" id="builder-total-price">$4.800</span>
-          </div>
-          <div class="wizard-nav-buttons">
-            <button type="button" id="btn-wizard-prev" class="btn glass-btn-secondary" hidden>
-              Atrás
-            </button>
-            <button type="button" id="btn-wizard-next" class="btn glass-btn-primary">
-              Siguiente &rarr;
-            </button>
-            <button type="button" id="btn-add-custom-roll" class="btn glass-btn-primary" hidden>
-              <span data-picto="plus"></span>
-              <span>Agregar al Pedido</span>
-            </button>
-          </div>
         </div>
       </div>
     </dialog>

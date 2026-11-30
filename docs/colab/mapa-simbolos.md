@@ -12,7 +12,7 @@
 | `src/config/brand.ts` | Constantes globales de marca, atención al cliente y modo demo | `BRAND_CONFIG` (`isDemoPreview`, `demoBannerText`) |
 | `src/config/branches-raw.ts` | Catálogo crudo de 96 sucursales oficiales KamiSushi | `RAW_KAMI_BRANCHES`, `RawKamiBranch` |
 | `src/config/branches.ts` | Normalización de 96 locales, validación bancaria Módulo 11, agrupación `<optgroup>`, horarios y tarifas | `BRANCHES`, `isValidChileanRut`, `auditBranchTransferAnomalies`, `UNVERIFIED_TRANSFER_USER_MESSAGE`, `getActiveBranches`, `getDefaultBranch`, `getBranchById`, `groupBranchesForSelect`, `renderGroupedBranchOptionsHtml`, `normalizeWhatsappPhone` |
-| `src/config/menu.ts` | Carta oficial y opciones del builder | `MENU_CATEGORIES`, `MENU_ITEMS`, `BUILDER_CONFIG` |
+| `src/config/menu.ts` | Carta oficial de productos | `MENU_CATEGORIES`, `MENU_ITEMS` |
 
 ---
 
@@ -39,7 +39,6 @@
 | `src/components/BranchSelector.ts` | Selector de sucursal, botón geo y tarjetas locales | `mountBranchSelector` |
 | `src/components/MenuCatalog.ts` | Tabs de categoría, búsqueda y grilla de productos | `mountMenuCatalog` |
 | `src/components/ProductModal.ts` | Modal `<dialog>` de detalle de producto | `mountProductModal` |
-| `src/components/RollBuilderModal.ts` | Wizard de 5 pasos "Arma tu Antojo" | `mountRollBuilderModal` |
 | `src/components/CartDrawer.ts` | Drawer `<dialog>`, dirección, pago y envío WhatsApp | `mountCartDrawer` |
 | `src/components/DialogHelpers.ts` | Apertura/cierre `<dialog>` + fallback `closedby` | `openModalDialog`, `closeModalDialog`, `wireDialogLightDismiss` |
 | `src/components/FormValidation.ts` | `:user-invalid` + ARIA + `WeakMap` fallback | `initAccessibleValidation`, `setFieldError` |
@@ -55,4 +54,4 @@
 | `src/styles/tokens.css` | Paleta oscura KamiSushi, radios, fuentes y `--touch-min: 44px` |
 | `src/styles/base.css` | Reset, accesibilidad, `:user-invalid`, contención scroll `<dialog>` |
 | `src/styles/layout.css` | Navbar flotante, hero bento, footer y `bottom-nav` móvil |
-| `src/styles/components.css` | Botones, tarjetas, selector de sucursal, wizard, drawer y toasts |
+| `src/styles/components.css` | Botones, tarjetas, selector de sucursal, modales, drawer y toasts |

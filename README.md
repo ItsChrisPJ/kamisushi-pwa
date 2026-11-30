@@ -1,6 +1,6 @@
 # KamiSushi — Carta Digital & Pedidos PWA Multi-Sucursal
 
-Aplicación web progresiva (PWA) mobile-first para **KamiSushi**, construida con Vite y TypeScript estricto. Permite explorar la carta, personalizar rolls/sushiburgers/gohan, detectar automáticamente la sucursal más cercana (con respaldo manual inmediato), cotizar despacho por distancia desde la sucursal activa y enviar el pedido ordenado directamente por WhatsApp.
+Aplicación web progresiva (PWA) mobile-first para **KamiSushi**, construida con Vite y TypeScript estricto. Permite explorar la carta, detectar automáticamente la sucursal más cercana (con respaldo manual inmediato), cotizar despacho por distancia desde la sucursal activa y enviar el pedido ordenado directamente por WhatsApp.
 
 ---
 
@@ -8,7 +8,7 @@ Aplicación web progresiva (PWA) mobile-first para **KamiSushi**, construida con
 
 El proyecto sigue una separación estricta por responsabilidades bajo `src/`, replicando los estándares de documentación y coordinación de equipo:
 
-- **`src/config/`**: Configuración declarativa de marca (`brand.ts`), catálogo multi-sucursal (`branches.ts`) y carta/builder (`menu.ts`).
+- **`src/config/`**: Configuración declarativa de marca (`brand.ts`), catálogo multi-sucursal (`branches.ts`) y carta (`menu.ts`).
 - **`src/types/`**: Contratos de dominio en TypeScript estricto (`domain.ts`).
 - **`src/services/`**: Lógica pura y clientes resilientes:
   - `geolocation.ts`: Solicitud de ubicación con detección de contexto seguro y mensajes accionables ante errores o permisos denegados.

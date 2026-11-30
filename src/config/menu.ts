@@ -1,4 +1,4 @@
-import type { BuilderConfig, MenuCategory, MenuItem } from '../types/domain.ts';
+import type { MenuCategory, MenuItem } from '../types/domain.ts';
 
 /**
  * Categorías oficiales de la carta KamiSushi.
@@ -177,16 +177,6 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   },
 
   // === SUSHIBURGERS & HANDROLLS ===
-  {
-    id: 'arma-tu-roll',
-    title: 'Arma tu Roll',
-    price: 4800,
-    category: 'sushiburger',
-    desc: 'Crea tu roll perfecto. Elige envoltura, proteína y agregados desde el creador interactivo.',
-    badge: 'Personalizable',
-    badgeType: 'best',
-    img: './assets/hero.webp',
-  },
   {
     id: 'handroll-1',
     title: '1 Handroll',
@@ -368,56 +358,3 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     img: './assets/hero.webp',
   },
 ];
-
-/**
- * Fuente única de verdad para el creador interactivo "Arma tu Antojo".
- */
-export const BUILDER_CONFIG: BuilderConfig = {
-  productTypes: [
-    { type: 'roll', name: 'Roll Ideal (8 Pzs)', label: '🍣 Roll Ideal', basePrice: 4800, maxExtras: 2 },
-    {
-      type: 'sushiburger',
-      name: 'Sushiburger a tu Gusto',
-      label: '🍔 Sushiburger',
-      basePrice: 8500,
-      maxExtras: 4,
-    },
-    { type: 'gohan', name: 'Gohan a tu Gusto', label: '🥗 Gohan Bowl', basePrice: 7000, maxExtras: 3 },
-    { type: 'handroll', name: 'Handroll a tu Gusto', label: '🌯 Handroll (1x)', basePrice: 4000, maxExtras: 2 },
-  ],
-  wraps: [
-    { value: 'Panko Frito Crujiente', label: '🔥 Panko Frito' },
-    { value: 'Palta Fresca', label: '🥑 Env. Palta' },
-    { value: 'Queso Crema', label: '🧀 Env. Queso' },
-    { value: 'Sésamo Tostado', label: '🌰 Env. Sésamo' },
-    { value: 'Alga Nori', label: '🌿 Env. Nori' },
-    { value: 'Salmón Premium', label: '🐟 Env. Salmón (+$1.000)', extraCost: 1000 },
-  ],
-  proteins: [
-    { value: 'Pollo Teriyaki', label: '🍗 Pollo Teriyaki' },
-    { value: 'Pollo', label: '🍗 Pollo' },
-    { value: 'Pollo Apanado', label: '🍗 Pollo Apanado' },
-    { value: 'Camarón', label: '🦐 Camarón' },
-    { value: 'Camarón Apanado', label: '🦐 Camarón Apanado' },
-    { value: 'Churrasco', label: '🥩 Churrasco' },
-    { value: 'Kanikama', label: '🦀 Kanikama' },
-    { value: 'Kanikama Apanado', label: '🦀 Kanikama Apanado' },
-    { value: 'Salmón Fresco', label: '🐟 Salmón (+$1.000)', extraCost: 1000 },
-  ],
-  extras: [
-    { value: 'Queso Crema', label: '🧀 Queso Crema' },
-    { value: 'Palta', label: '🥑 Palta' },
-    { value: 'Cebollín', label: '🧅 Cebollín' },
-    { value: 'Ciboulette', label: '🌿 Ciboulette' },
-    { value: 'Champiñón', label: '🍄 Champiñón' },
-    { value: 'Pimentón', label: '🫑 Pimentón' },
-    { value: 'Palmito', label: '🌴 Palmito' },
-    { value: 'Aceituna', label: '🫒 Aceituna' },
-  ],
-  sauces: [
-    { value: 'Salsa Acevichada Casera', label: '🍋 Salsa Acevichada' },
-    { value: 'Salsa Teriyaki / Unagi', label: '🍯 Teriyaki Dulce' },
-    { value: 'Spicy Mayo Suave', label: '🌶️ Spicy Mayo' },
-    { value: 'Salsa Soya Sésamo', label: '🥢 Soya Tradicional' },
-  ],
-};

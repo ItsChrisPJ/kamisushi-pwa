@@ -516,7 +516,7 @@ export function mountCartDrawer(appStore: AppStore, cartStore: CartStore): void 
         <div class="cart-empty">
           <div class="cart-empty-icon">${iconMarkup('chopsticks')}</div>
           <p class="cart-empty-title">Tu pedido está vacío aún</p>
-          <p class="cart-empty-sub">Agrega promos, rolls o arma tu propia combinación para comenzar.</p>
+          <p class="cart-empty-sub">Agrega promos, rolls, sushiburgers o gohan para comenzar.</p>
         </div>
       `;
       return;
