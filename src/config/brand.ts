@@ -3,7 +3,7 @@
  */
 
 export const BRAND_CONFIG = {
-  appVersion: '20261130.1',
+  appVersion: '20261130.2',
   name: 'KamiSushi',
   displayName: 'KAMISUSHI',
   tagline: 'Sushi artesanal, promos y handrolls a tu puerta',

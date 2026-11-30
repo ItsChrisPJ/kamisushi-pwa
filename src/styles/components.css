@@ -208,6 +208,10 @@
   color: var(--text-main);
 }
 
+.branch-geo-feedback[hidden] {
+  display: none;
+}
+
 .branch-geo-feedback[data-state='error'] {
   background: var(--danger-bg);
   color: #ffb3ba;
@@ -1263,14 +1267,17 @@
   bottom: calc(80px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translate(-50%, 16px);
-  max-width: min(92vw, 420px);
-  padding: 12px 18px;
-  border-radius: var(--radius-full);
+  width: max-content;
+  max-width: min(92vw, 380px);
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   color: var(--text-main);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
   box-shadow: var(--shadow-overlay);
   z-index: 4000;
   opacity: 0;
@@ -1281,6 +1288,18 @@
 .toast-popup.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+@media (max-width: 768px) {
+  .toast-popup {
+    top: calc(86px + env(safe-area-inset-top));
+    bottom: auto;
+    transform: translate(-50%, -12px);
+  }
+
+  .toast-popup.is-visible {
+    transform: translate(-50%, 0);
+  }
 }
 
 .toast-popup[data-tone='success'] {

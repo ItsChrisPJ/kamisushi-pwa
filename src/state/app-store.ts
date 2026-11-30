@@ -177,6 +177,13 @@ export class AppStore {
     });
   }
 
+  clearGeolocationFeedback(): void {
+    this.setState({
+      geolocationState: 'idle',
+      geolocationMessage: '',
+    });
+  }
+
   setCategory(category: MenuCategoryId): void {
     this.setState({ currentCategory: category });
   }

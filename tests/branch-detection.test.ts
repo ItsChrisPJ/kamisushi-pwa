@@ -191,3 +191,37 @@ test('app-store: una sucursal guardada que ya no existe no conserva la marca man
   assert.equal(store.getSelectedBranch().id, getDefaultBranch().id);
   assert.equal(store.getState().branchSelectionSource, 'default');
 });
+
+test('detection: limpia de inmediato un error previo al iniciar nueva búsqueda y luego marca located', async () => {
+  const store = new AppStore(createMemoryStorage());
+  store.setGeolocationError('La búsqueda de ubicación tardó demasiado. Elige tu sucursal manualmente.');
+
+  const gps = createDeferredPosition();
+  const detector = createBranchDetector(store, { requestPosition: gps.requestPosition });
+
+  const pending = detector.detect('user');
+  assert.equal(store.getState().geolocationState, 'locating');
+  assert.doesNotMatch(store.getState().geolocationMessage, /tardó demasiado/i);
+
+  gps.resolve(NEAR_PROVIDENCIA);
+  const outcome = await pending;
+
+  assert.equal(outcome.kind, 'selected');
+  assert.equal(store.getState().geolocationState, 'located');
+  assert.match(store.getState().geolocationMessage, /Providencia/);
+});
+
+test('detection: un timeout en detección automática no deja banner rojo de error visible', async () => {
+  const store = new AppStore(createMemoryStorage());
+  const detector = createBranchDetector(store, {
+    requestPosition: async () => {
+      throw new GeolocationServiceError('TIMEOUT', 'La búsqueda de ubicación tardó demasiado.');
+    },
+  });
+
+  const outcome = await detector.detect('auto');
+
+  assert.equal(outcome.kind, 'failed');
+  assert.equal(store.getState().geolocationState, 'idle');
+  assert.equal(store.getState().geolocationMessage, '');
+});

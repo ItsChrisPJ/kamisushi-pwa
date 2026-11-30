@@ -74,6 +74,7 @@ export function createBranchDetector(
 ): BranchDetector {
   const branches = deps.branches ?? BRANCHES;
   let isDetecting = false;
+  let requestSeq = 0;
 
   const mustKeepSelection = (trigger: DetectionTrigger, revisionAtStart: number): boolean => {
     const state = appStore.getState();
@@ -85,11 +86,19 @@ export function createBranchDetector(
   const detect = async (trigger: DetectionTrigger): Promise<DetectionOutcome> => {
     if (isDetecting) return { kind: 'busy' };
     isDetecting = true;
+    const currentSeq = ++requestSeq;
     const revisionAtStart = appStore.getState().manualSelectionRevision;
-    appStore.setGeolocationLocating();
+
+    if (trigger === 'user') {
+      appStore.setGeolocationLocating();
+    } else if (appStore.getState().geolocationState === 'error') {
+      appStore.clearGeolocationFeedback();
+    }
 
     try {
       const position = await deps.requestPosition();
+      if (currentSeq !== requestSeq) return { kind: 'busy' };
+
       const result = findNearestBranch(position, branches);
       if (!result) {
         throw new Error('No hay sucursales activas configuradas.');
@@ -105,11 +114,18 @@ export function createBranchDetector(
       appStore.setGeolocationSuccess(result.nearest.branch, result.ranked, message);
       return { kind: 'selected', message };
     } catch (err) {
+      if (currentSeq !== requestSeq) return { kind: 'busy' };
       const { message } = mapGeolocationError(err);
-      appStore.setGeolocationError(message);
+      if (trigger === 'auto') {
+        appStore.clearGeolocationFeedback();
+      } else {
+        appStore.setGeolocationError(message);
+      }
       return { kind: 'failed', message };
     } finally {
-      isDetecting = false;
+      if (currentSeq === requestSeq) {
+        isDetecting = false;
+      }
     }
   };
 

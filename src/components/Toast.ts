@@ -20,6 +20,15 @@ function ensureToastElement(): HTMLElement {
   return toastEl;
 }
 
+export function hideToast(): void {
+  if (hideTimer) {
+    clearTimeout(hideTimer);
+    hideTimer = undefined;
+  }
+  const toastEl = document.getElementById('app-toast');
+  toastEl?.classList.remove('is-visible');
+}
+
 export function showToast(message: string, tone: ToastTone = 'info'): void {
   const toastEl = ensureToastElement();
   // Un <dialog> modal ocupa la capa superior: fuera de él el aviso queda tapado.

@@ -14,7 +14,7 @@ import { createBranchDetector, type DetectionTrigger } from '../state/branch-det
 import { formatCLP } from '../utils/format.ts';
 import { escapeHtml } from '../utils/sanitize.ts';
 import { iconMarkup } from './icons.ts';
-import { showToast } from './Toast.ts';
+import { hideToast, showToast } from './Toast.ts';
 
 const DETECT_BUSY_LABEL = 'Buscando ubicación…';
 
@@ -83,6 +83,10 @@ export function mountBranchSelector(appStore: AppStore): void {
 
   const runDetection = async (trigger: DetectionTrigger, fallbackSelectId?: string) => {
     const previousId = appStore.getSelectedBranch().id;
+    if (trigger === 'user') {
+      hideToast();
+    }
+
     const outcome = await detector.detect(trigger);
     if (outcome.kind === 'busy') return;
 
@@ -90,15 +94,21 @@ export function mountBranchSelector(appStore: AppStore): void {
     if (trigger === 'auto') {
       // Sin acción del cliente solo se interrumpe si el local de destino cambió.
       if (current.id !== previousId) {
-        showToast(`Seleccionamos ${current.shortName} según tu ubicación`, 'info');
+        showToast(`Sucursal cercana: ${current.shortName}`, 'info');
       }
       return;
     }
 
-    showToast(outcome.message, outcome.kind === 'failed' ? 'warning' : 'success');
-    if (outcome.kind === 'failed' && fallbackSelectId) {
-      // Respaldo inmediato: llevar foco al selector manual junto al botón usado.
-      document.getElementById(fallbackSelectId)?.focus();
+    if (outcome.kind === 'selected') {
+      showToast(`Sucursal detectada: ${current.shortName}`, 'success');
+    } else if (outcome.kind === 'kept') {
+      showToast(`Sucursal activa: ${current.shortName}`, 'info');
+    } else {
+      showToast('No pudimos detectar tu ubicación. Elige tu sucursal manualmente.', 'warning');
+      if (fallbackSelectId) {
+        // Respaldo inmediato: llevar foco al selector manual junto al botón usado.
+        document.getElementById(fallbackSelectId)?.focus();
+      }
     }
   };
 

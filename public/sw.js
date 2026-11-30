@@ -1,13 +1,13 @@
-const CACHE_NAME = 'kamisushi-static-v1';
+const CACHE_NAME = 'kamisushi-static-v2';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png',
-  './apple-touch-icon.png',
-  './assets/logo.webp',
+  './icon-192.png?v=2',
+  './icon-512.png?v=2',
+  './apple-touch-icon.png?v=2',
+  './assets/logo-kamisushi.svg?v=2',
   './assets/hero.webp',
 ];
 
