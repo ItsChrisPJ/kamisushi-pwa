@@ -392,6 +392,28 @@
         <div class="cart-body">
           <div id="cart-items-container" class="cart-items"></div>
 
+          <section id="cart-sauces-section" class="cart-sauces" aria-label="Selección de salsas">
+            <div class="cart-sauces-header">
+              <h3 class="cart-sauces-title">Salsas para tu pedido</h3>
+              <span id="cart-sauces-badge" class="cart-sauces-badge">Cortesía incluida</span>
+            </div>
+
+            <div class="form-group cart-base-sauce-group">
+              <label class="form-label" for="base-sauce-select">
+                Salsas de cortesía (soya o dulce sin costo)
+              </label>
+              <select id="base-sauce-select" class="form-select"></select>
+            </div>
+
+            <details class="cart-extra-sauces-details" id="cart-extra-sauces-details">
+              <summary class="cart-extra-sauces-summary">
+                <span>Agregar salsas extra oficiales</span>
+                <span id="cart-extra-sauces-total" class="cart-extra-sauces-total">$0</span>
+              </summary>
+              <div id="cart-extra-sauces-list" class="cart-extra-sauces-list"></div>
+            </details>
+          </section>
+
           <form id="cart-checkout-form" class="checkout-form" novalidate>
             <div class="form-group">
               <label class="form-label" for="cart-branch-select">
@@ -519,6 +541,10 @@
 
         <div class="cart-footer">
           <div class="price-summary">
+            <div class="summary-row" id="cart-sauces-summary-row" hidden>
+              <span>Salsas extra</span>
+              <span id="cart-sauces-subtotal">$0</span>
+            </div>
             <div class="summary-row">
               <span>Subtotal</span>
               <span id="cart-subtotal">$0</span>

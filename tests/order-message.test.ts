@@ -8,6 +8,7 @@ import {
   buildWhatsAppUrl,
   validateOrderPayload,
 } from '../src/services/order-message.ts';
+import { formatCLP } from '../src/utils/format.ts';
 
 test('order-message: las sucursales reales desbloquean el pedido y un placeholder sintético queda bloqueado', () => {
   const realBranch = getDefaultBranch();
@@ -231,4 +232,53 @@ test('order-message: el banner de modo demo no contamina el mensaje de WhatsApp'
 
   assert.equal(msg.includes(BRAND_CONFIG.demoBannerText), false);
   assert.equal(msg.includes('Prototipo comercial'), false);
+});
+
+test('order-message: incluye sección de salsas (cortesía + extras) en WhatsApp y mantiene bloqueo de transferencia', () => {
+  const branch = getBranchById('providencia')!;
+  const msg = buildWhatsAppOrderMessage({
+    brandName: 'KamiSushi',
+    branch,
+    branchSelectionSource: 'manual',
+    items: [{ id: 'promo-20', title: '20 Piezas', price: 8000, qty: 1 }],
+    baseSauce: 'solo_dulce',
+    extraSauces: [
+      { id: 'salsa-acevichada', name: 'Salsa Acevichada', price: 1200, qty: 2 },
+      { id: 'trilogia-de-salsas', name: 'Trilogía de Salsas', price: 1990, qty: 1 },
+    ],
+    deliveryMethod: 'pickup',
+    paymentMethod: 'Efectivo al Recibir',
+    customerName: 'Camila Soto',
+    deliveryAddress: '',
+    addressNotes: '',
+    deliveryQuote: createPickupDeliveryQuote(branch),
+  });
+
+  assert.match(msg, /\*--- SALSAS ---\*/);
+  assert.match(msg, /Solo Salsa Dulce \(Teriyaki\) de cortesía/);
+  assert.ok(msg.includes(`*2x* Salsa Acevichada -> _${formatCLP(2400)}_`));
+  assert.ok(msg.includes(`*1x* Trilogía de Salsas -> _${formatCLP(1990)}_`));
+  assert.ok(msg.includes(`*Productos:* ${formatCLP(8000)}`));
+  assert.ok(msg.includes(`*Salsas extra:* ${formatCLP(4390)}`));
+  assert.ok(msg.includes(`*Subtotal:* ${formatCLP(12390)}`));
+  assert.ok(msg.includes(`*TOTAL A PAGAR:* *${formatCLP(12390)}*`));
+
+  // Bloqueo de transferencia en sucursales inconsistentes sigue vigente aun con salsas
+  const unverified = getBranchById('valdivia')!;
+  const blocked = validateOrderPayload({
+    brandName: 'KamiSushi',
+    branch: unverified,
+    branchSelectionSource: 'manual',
+    items: [{ id: 'promo-20', title: '20 Piezas', price: 8000, qty: 1 }],
+    baseSauce: 'solo_soya',
+    extraSauces: [{ id: 'salsa-soya', name: 'Salsa Soya', price: 600, qty: 1 }],
+    deliveryMethod: 'pickup',
+    paymentMethod: 'Transferencia Bancaria',
+    customerName: 'Camila Soto',
+    deliveryAddress: '',
+    addressNotes: '',
+    deliveryQuote: createPickupDeliveryQuote(unverified),
+  });
+  assert.equal(blocked.valid, false);
+  assert.ok(blocked.errors.transferPayment);
 });

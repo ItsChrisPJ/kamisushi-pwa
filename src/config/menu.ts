@@ -1,4 +1,10 @@
-import type { MenuCategory, MenuItem } from '../types/domain.ts';
+import type {
+  BaseSauceOption,
+  BaseSaucePreference,
+  ExtraSauceItem,
+  MenuCategory,
+  MenuItem,
+} from '../types/domain.ts';
 
 /**
  * Categorías oficiales de la carta KamiSushi.
@@ -357,4 +363,37 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     badgeType: 'best',
     img: './assets/hero.webp',
   },
+];
+
+export const DEFAULT_BASE_SAUCE: BaseSaucePreference = 'soya_y_dulce';
+
+export const BASE_SAUCE_OPTIONS: readonly BaseSauceOption[] = [
+  { id: 'soya_y_dulce', label: 'Soya y Salsa Dulce de cortesía' },
+  { id: 'solo_soya', label: 'Solo Salsa Soya de cortesía' },
+  { id: 'solo_dulce', label: 'Solo Salsa Dulce (Teriyaki) de cortesía' },
+  { id: 'sin_salsas', label: 'Sin salsas de cortesía' },
+];
+
+export const BASE_SAUCE_LABELS: Record<BaseSaucePreference, string> = {
+  soya_y_dulce: 'Soya y Salsa Dulce de cortesía',
+  solo_soya: 'Solo Salsa Soya de cortesía',
+  solo_dulce: 'Solo Salsa Dulce (Teriyaki) de cortesía',
+  sin_salsas: 'Sin salsas de cortesía',
+};
+
+/**
+ * Catálogo oficial de salsas extra de kamisushi.cl con precios CLP referenciales.
+ */
+export const OFFICIAL_EXTRA_SAUCES: readonly ExtraSauceItem[] = [
+  { id: 'salsa-soya', name: 'Salsa Soya', price: 600 },
+  { id: 'salsa-dulce', name: 'Salsa Dulce', price: 600 },
+  { id: 'salsa-nin-niku', name: 'Salsa Nin Niku', price: 1200 },
+  { id: 'salsa-acevichada', name: 'Salsa Acevichada', price: 1200 },
+  { id: 'salsa-ajo-peruano', name: 'Salsa Ajo Peruano', price: 1200 },
+  { id: 'salsa-hot', name: 'Salsa Hot', price: 1200 },
+  { id: 'salsa-la-diabla', name: 'Salsa La Diabla', price: 1200 },
+  { id: 'salsa-nikami', name: 'Salsa Nikami', price: 1200 },
+  { id: 'salsa-sour', name: 'Salsa Sour', price: 1200 },
+  { id: 'salsa-haze', name: 'Salsa Haze', price: 1400 },
+  { id: 'trilogia-de-salsas', name: 'Trilogía de Salsas', price: 1990 },
 ];

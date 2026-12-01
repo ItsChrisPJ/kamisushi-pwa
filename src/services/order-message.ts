@@ -1,4 +1,5 @@
 import { UNVERIFIED_TRANSFER_USER_MESSAGE } from '../config/branches.ts';
+import { BASE_SAUCE_LABELS, DEFAULT_BASE_SAUCE } from '../config/menu.ts';
 import type {
   BranchSelectionSource,
   OrderPayload,
@@ -68,11 +69,15 @@ export function validateOrderPayload(payload: OrderPayload): OrderValidationResu
  * Construye un mensaje ordenado, legible y uniforme para enviar por WhatsApp a la sucursal.
  */
 export function buildWhatsAppOrderMessage(payload: OrderPayload): string {
-  const subtotal = payload.items.reduce((acc, item) => acc + item.price * item.qty, 0);
+  const itemsSubtotal = payload.items.reduce((acc, item) => acc + item.price * item.qty, 0);
+  const extraSauces = (payload.extraSauces ?? []).filter((sauce) => sauce.qty > 0);
+  const saucesSubtotal = extraSauces.reduce((acc, sauce) => acc + sauce.price * sauce.qty, 0);
+  const subtotal = itemsSubtotal + saucesSubtotal;
   const isDelivery = payload.deliveryMethod === 'delivery';
   const deliveryCost = isDelivery ? payload.deliveryQuote.cost : 0;
   const total = subtotal + deliveryCost;
   const timestamp = formatChileDateTime(payload.timestamp ?? new Date());
+  const baseSauceLabel = BASE_SAUCE_LABELS[payload.baseSauce ?? DEFAULT_BASE_SAUCE];
 
   const lines: string[] = [
     `*¡HOLA ${payload.brandName.toUpperCase()}!*`,
@@ -93,7 +98,21 @@ export function buildWhatsAppOrderMessage(payload: OrderPayload): string {
     lines.push(`${index + 1}. *${item.qty}x* ${item.title} -> _${formatCLP(lineTotal)}_`);
   });
 
+  lines.push('', `*--- SALSAS ---*`);
+  lines.push(`- *Cortesía:* ${baseSauceLabel}`);
+  if (extraSauces.length > 0) {
+    extraSauces.forEach((sauce) => {
+      lines.push(`- *${sauce.qty}x* ${sauce.name} -> _${formatCLP(sauce.price * sauce.qty)}_`);
+    });
+  } else {
+    lines.push(`- _Sin salsas extra pagadas_`);
+  }
+
   lines.push('', `*--- RESUMEN DE PAGO ---*`);
+  if (saucesSubtotal > 0) {
+    lines.push(`- *Productos:* ${formatCLP(itemsSubtotal)}`);
+    lines.push(`- *Salsas extra:* ${formatCLP(saucesSubtotal)}`);
+  }
   lines.push(`- *Subtotal:* ${formatCLP(subtotal)}`);
 
   if (!isDelivery) {

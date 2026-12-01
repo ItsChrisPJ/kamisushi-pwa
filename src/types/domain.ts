@@ -110,6 +110,27 @@ export interface CartItem {
   readonly isCustom?: boolean;
 }
 
+export type BaseSaucePreference =
+  | 'soya_y_dulce'
+  | 'solo_soya'
+  | 'solo_dulce'
+  | 'sin_salsas';
+
+export interface BaseSauceOption {
+  readonly id: BaseSaucePreference;
+  readonly label: string;
+}
+
+export interface ExtraSauceItem {
+  readonly id: string;
+  readonly name: string;
+  readonly price: number;
+}
+
+export interface SelectedExtraSauce extends ExtraSauceItem {
+  qty: number;
+}
+
 export type DeliveryMethod = 'delivery' | 'pickup';
 
 export type PaymentMethod =
@@ -182,6 +203,8 @@ export interface OrderPayload {
   /** Cómo quedó asignada la sucursal: GPS, elección del cliente o preselección. */
   readonly branchSelectionSource: BranchSelectionSource;
   readonly items: readonly CartItem[];
+  readonly baseSauce?: BaseSaucePreference;
+  readonly extraSauces?: readonly SelectedExtraSauce[];
   readonly deliveryMethod: DeliveryMethod;
   readonly paymentMethod: PaymentMethod;
   readonly customerName: string;

@@ -4,6 +4,7 @@ import {
   getActiveBranches,
   renderGroupedBranchOptionsHtml,
 } from '../config/branches.ts';
+import { BASE_SAUCE_OPTIONS, OFFICIAL_EXTRA_SAUCES } from '../config/menu.ts';
 import {
   createIdleDeliveryQuote,
   quoteDeliveryForAddress,
@@ -18,7 +19,12 @@ import {
 } from '../services/order-message.ts';
 import type { AppStore } from '../state/app-store.ts';
 import type { CartStore } from '../state/cart-store.ts';
-import type { BranchSelectionSource, DeliveryMethod, PaymentMethod } from '../types/domain.ts';
+import type {
+  BaseSaucePreference,
+  BranchSelectionSource,
+  DeliveryMethod,
+  PaymentMethod,
+} from '../types/domain.ts';
 import { formatCLP } from '../utils/format.ts';
 import { escapeHtml } from '../utils/sanitize.ts';
 import { closeModalDialog, openModalDialog, wireDialogLightDismiss } from './DialogHelpers.ts';
@@ -40,6 +46,12 @@ export function mountCartDrawer(appStore: AppStore, cartStore: CartStore): void 
 
   const countBadges = document.querySelectorAll<HTMLElement>('.cart-count');
   const itemsContainer = document.getElementById('cart-items-container');
+  const saucesBadgeEl = document.getElementById('cart-sauces-badge');
+  const baseSauceSelect = document.getElementById('base-sauce-select') as HTMLSelectElement | null;
+  const extraSaucesTotalEl = document.getElementById('cart-extra-sauces-total');
+  const extraSaucesListEl = document.getElementById('cart-extra-sauces-list');
+  const saucesSummaryRowEl = document.getElementById('cart-sauces-summary-row');
+  const saucesSubtotalEl = document.getElementById('cart-sauces-subtotal');
   const cartForm = document.getElementById('cart-checkout-form') as HTMLFormElement | null;
 
   const cartBranchSelect = document.getElementById('cart-branch-select') as HTMLSelectElement | null;
@@ -228,6 +240,27 @@ export function mountCartDrawer(appStore: AppStore, cartStore: CartStore): void 
     appStore.setPaymentMethod(paymentSelect.value as PaymentMethod);
   });
 
+  if (baseSauceSelect) {
+    baseSauceSelect.innerHTML = BASE_SAUCE_OPTIONS.map(
+      (opt) => `<option value="${escapeHtml(opt.id)}">${escapeHtml(opt.label)}</option>`,
+    ).join('');
+    baseSauceSelect.value = cartStore.getBaseSauce();
+    baseSauceSelect.addEventListener('change', () => {
+      cartStore.setBaseSauce(baseSauceSelect.value as BaseSaucePreference);
+    });
+  }
+
+  extraSaucesListEl?.addEventListener('click', (event) => {
+    const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-sauce-action]');
+    if (!btn) return;
+    const sauceId = btn.dataset.sauceId;
+    const action = btn.dataset.sauceAction;
+    if (!sauceId || !action) return;
+
+    if (action === 'minus') cartStore.updateExtraSauceQuantity(sauceId, -1);
+    if (action === 'plus') cartStore.updateExtraSauceQuantity(sauceId, 1);
+  });
+
   copyTransferBtn?.addEventListener('click', async () => {
     const branch = appStore.getSelectedBranch();
     if (!branch.hasVerifiedTransferDetails) {
@@ -261,6 +294,8 @@ export function mountCartDrawer(appStore: AppStore, cartStore: CartStore): void 
       branch: appStore.getSelectedBranch(),
       branchSelectionSource: state.branchSelectionSource,
       items: cartStore.getItems(),
+      baseSauce: cartStore.getBaseSauce(),
+      extraSauces: cartStore.getExtraSauces(),
       deliveryMethod: state.deliveryMethod,
       paymentMethod: state.paymentMethod,
       customerName: customerNameInput?.value ?? '',
@@ -487,6 +522,56 @@ export function mountCartDrawer(appStore: AppStore, cartStore: CartStore): void 
           ${td.email ? `<p class="transfer-detail"><strong>Correo:</strong> ${escapeHtml(td.email)}</p>` : ''}
         `;
       }
+    }
+
+    if (saucesBadgeEl) {
+      saucesBadgeEl.textContent =
+        summary.saucesQty > 0 ? `+${summary.saucesQty} extra` : 'Cortesía incluida';
+      saucesBadgeEl.classList.toggle('has-extras', summary.saucesQty > 0);
+    }
+    if (baseSauceSelect && baseSauceSelect.value !== cartStore.getBaseSauce()) {
+      baseSauceSelect.value = cartStore.getBaseSauce();
+    }
+    if (extraSaucesTotalEl) {
+      extraSaucesTotalEl.textContent =
+        summary.saucesSubtotal > 0 ? `+${formatCLP(summary.saucesSubtotal)}` : '$0';
+    }
+    if (saucesSummaryRowEl) {
+      saucesSummaryRowEl.hidden = summary.saucesSubtotal === 0;
+    }
+    if (saucesSubtotalEl) {
+      saucesSubtotalEl.textContent = formatCLP(summary.saucesSubtotal);
+    }
+    if (extraSaucesListEl) {
+      extraSaucesListEl.innerHTML = OFFICIAL_EXTRA_SAUCES.map((sauce) => {
+        const qty = cartStore.getExtraSauceQty(sauce.id);
+        return `
+          <div class="sauce-row">
+            <div class="sauce-info">
+              <span class="sauce-name">${escapeHtml(sauce.name)}</span>
+              <span class="sauce-price">${formatCLP(sauce.price)}</span>
+            </div>
+            <div class="sauce-controls">
+              <button
+                type="button"
+                class="sauce-qty-btn"
+                data-sauce-action="minus"
+                data-sauce-id="${escapeHtml(sauce.id)}"
+                aria-label="Quitar ${escapeHtml(sauce.name)}"
+                ${qty === 0 ? 'disabled' : ''}
+              >−</button>
+              <span class="sauce-qty-val" aria-live="polite">${qty}</span>
+              <button
+                type="button"
+                class="sauce-qty-btn"
+                data-sauce-action="plus"
+                data-sauce-id="${escapeHtml(sauce.id)}"
+                aria-label="Agregar ${escapeHtml(sauce.name)}"
+              >+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     if (subtotalEl) subtotalEl.textContent = formatCLP(summary.subtotal);
